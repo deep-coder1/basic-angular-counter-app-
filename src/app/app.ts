@@ -1,12 +1,15 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, computed, signal } from '@angular/core';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './app.html',
+  template: `
+    <h1>Counter: {{ count() }}</h1>
+    <p>Double: {{ double() }}</p>
+    
+  `,
 })
 export class App {
-  protected readonly title = signal('basic-counter-app');
+  count = signal(0);
+  double = computed(() => this.count() * 2);
+
 }
